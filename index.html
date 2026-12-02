@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Om Findoliya | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PAGE 1 : Start -->
+<section id="start" class="screen on">
+  <div class="hero">
+    <h1>Hi, I'm Om Findoliya</h1>
+    <p>Designer &amp; developer. Hop on the bike and ride through my portfolio.</p>
+    <button id="go" class="big">Start portfolio</button>
+  </div>
+</section>
+
+<!-- PAGE 2 : Ride -->
+<section id="ride" class="screen">
+  <canvas id="c"></canvas>
+
+  <div class="intro">
+    <h2>Om Findoliya</h2>
+    <p>Designing interfaces that people love to come back to. Always exploring, always evolving.</p>
+  </div>
+
+  <div id="tip" class="tip">Turn on sound for the full ride</div>
+  <div id="hint" class="hint"></div>
+
+  <nav class="dock">
+    <button data-go="0" title="Work">💼</button>
+    <button data-go="1" title="Resume">📄</button>
+    <button data-go="2" title="Contact">✉️</button>
+    <button id="snd" title="Sound">🔇</button>
+    <button id="theme" title="Dark mode">🌙</button>
+  </nav>
+
+  <div id="panel" class="panel" hidden>
+    <button id="close" aria-label="Close">×</button>
+    <h3 id="pt"></h3>
+    <div id="pb"></div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
