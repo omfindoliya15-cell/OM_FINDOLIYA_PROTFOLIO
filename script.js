@@ -2,6 +2,7 @@
 const TOOLS = [
   { ab:'Ps',  tool:'Photoshop',   c:'#31a8ff', bg:'#001e36', lv:'90%', text:'Photo editing, retouching, social media posts and banners.',
     folders:[
+      { n:'SOCIAL MEDIA POST',            c:'#2ec4b6', ratio:'auto', images:['img/social/social1.jpg','img/social/social2.jpg','img/social/social3.jpg','img/social/social4.jpg','img/social/social5.jpg'] },
       { n:'ADVERTISEMENT POST',           c:'#ff6b6b', ratio:'auto', images:['img/advertisement/ad1.jpg','img/advertisement/ad2.jpg','img/advertisement/ad3.jpg','img/advertisement/ad4.jpg','img/advertisement/ad5.jpg','img/advertisement/ad6.jpg','img/advertisement/ad7.jpg','img/advertisement/ad8.jpg','img/advertisement/ad9.jpg'] },
       { n:'FESTIVAL POST',                c:'#ffb347', ratio:'auto', images:['img/festival/fest1.jpg','img/festival/fest2.jpg','img/festival/fest3.jpg','img/festival/fest4.jpg','img/festival/fest5.jpg','img/festival/fest6.jpg','img/festival/fest7.jpg'] },
       { n:'PRODUCT AND PACKAGING DESIGN', c:'#ffd93d', ratio:'auto', images:['img/product/pro1.jpg','img/product/pro2.jpg','img/product/pro3.jpg','img/product/pro4.jpg','img/product/pro5.jpg','img/product/pro6.jpg'] },
@@ -358,6 +359,12 @@ addEventListener('touchmove', e => {
   const y = e.touches[0].clientY; v = clamp(v + (ty0 - y) * .004, -.35, .6); ty0 = y;
 }, { passive: true });
 
+// hide the scroll cue after the first ride input
+const hideCue = () => { const c = $('#scrollcue'); if (c) c.classList.add('gone'); };
+addEventListener('wheel', hideCue, { once: true, passive: true });
+addEventListener('touchmove', hideCue, { once: true, passive: true });
+addEventListener('keydown', e => { if (['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase())) hideCue(); });
+
 /* ---------- Panel ---------- */
 function show(i) {
   open = true; $('#pt').textContent = DATA[i].name;
@@ -489,16 +496,24 @@ pb.addEventListener('click', e => {
 let lbOpen = false, lbI = 0;
 const lb = document.createElement('div');
 lb.id = 'lb'; lb.hidden = true;
-lb.innerHTML = '<button class="lbn l" aria-label="Previous">‹</button><img alt=""><button class="lbn r" aria-label="Next">›</button><button class="lbx" aria-label="Close">×</button>';
+lb.innerHTML = '<button class="lbn l" aria-label="Previous"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img alt=""><button class="lbn r" aria-label="Next"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button class="lbx" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
 document.body.appendChild(lb);
 const lbImg = lb.querySelector('img');
-function lbShow(i) {
+let lbTimer;
+function lbShow(i, dir = 0) {
+  clearTimeout(lbTimer); lb.classList.remove('closing');
   const list = folderOf().images; lbI = (i + list.length) % list.length;
-  lbImg.classList.remove('in'); lbImg.src = list[lbI]; void lbImg.offsetWidth; lbImg.classList.add('in');
+  const first = lb.hidden;
+  lbImg.className = ''; lbImg.style.setProperty('--dx', dir); lbImg.src = list[lbI]; void lbImg.offsetWidth;
+  lbImg.classList.add(first || !dir ? 'in' : 'slide');
+  if (first) { lb.classList.remove('opening'); void lb.offsetWidth; lb.classList.add('opening'); }
   lb.hidden = false; lbOpen = true;
 }
-function lbClose() { lb.hidden = true; lbOpen = false; }
-function lbStep(d) { lbShow(lbI + d); }
+function lbClose() {
+  if (!lbOpen) return; lbOpen = false; lb.classList.add('closing');
+  lbTimer = setTimeout(() => { lb.hidden = true; lb.classList.remove('closing', 'opening'); }, 260);
+}
+function lbStep(d) { lbShow(lbI + d, d); }
 lb.addEventListener('click', e => {
   if (e.target.classList.contains('l')) lbStep(-1);
   else if (e.target.classList.contains('r')) lbStep(1);
